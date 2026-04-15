@@ -1,4 +1,4 @@
-# NABHA TELE - Master Product Requirements Document (V3)
+# TELE-MED - Master Product Requirements Document (V3)
 
 ## 1. Product Vision & Aesthetic
 

@@ -2,9 +2,10 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import VideoCall from '../components/VideoCall';
+import PatientDocumentsViewer from '../components/PatientDocumentsViewer';
 import { useSocket } from '../context/SocketContext';
 import api from '../api/axios';
-import { Video, FileText } from 'lucide-react';
+import { Video, FileText, FolderOpen } from 'lucide-react';
 
 export default function DoctorDashboard({ user, setUser, theme, toggleTheme }) {
   const [activeTab, setActiveTab] = useState('appointments');
@@ -12,6 +13,7 @@ export default function DoctorDashboard({ user, setUser, theme, toggleTheme }) {
   const [medicines, setMedicines] = useState([]);
   const [activeCall, setActiveCall] = useState(null);
   const [selectedAppointment, setSelectedAppointment] = useState(null);
+  const [viewingDocuments, setViewingDocuments] = useState(null);
   const [prescriptionForm, setPrescriptionForm] = useState({
     diagnosis: '',
     medicines: [{ name: '', dosage: '', duration: '' }],
@@ -132,49 +134,84 @@ export default function DoctorDashboard({ user, setUser, theme, toggleTheme }) {
       <div className="flex-1 p-8">
         {activeTab === 'appointments' && (
           <div>
-            <h2 className="text-3xl font-bold text-navy-800 dark:text-ice-100 mb-6">My Appointments</h2>
+            <h2 className="text-3xl font-bold gradient-text mb-6">My Appointments</h2>
             <div className="grid gap-4">
               {appointments.map(apt => (
                 <div key={apt._id} className="glass-card p-6">
                   <div className="flex justify-between items-start">
                     <div>
-                      <p className="font-semibold text-navy-800 dark:text-ice-100">{apt.patientId?.name}</p>
-                      <p className="text-sm text-navy-600 dark:text-navy-300">
+                      <p className="font-semibold text-gray-800 dark:text-gray-100">{apt.patientId?.name}</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-300">
                         {new Date(apt.date).toLocaleDateString()} - {apt.timeSlot}
                       </p>
                       <span className={`inline-block mt-2 px-3 py-1 rounded-full text-sm ${
-                        apt.status === 'completed' ? 'bg-green-100 text-green-800' :
-                        apt.status === 'in-progress' ? 'bg-blue-100 text-blue-800' :
-                        'bg-yellow-100 text-yellow-800'
+                        apt.status === 'completed' ? 'status-completed' :
+                        apt.status === 'in-progress' ? 'status-in-progress' :
+                        'status-scheduled'
                       }`}>
                         {apt.status}
                       </span>
                     </div>
-                    {apt.status === 'scheduled' && (
+                    <div className="flex gap-2">
                       <button
-                        onClick={() => handleStartCall(apt._id)}
-                        className="glass-button flex items-center gap-2"
+                        onClick={() => setViewingDocuments(apt)}
+                        className="glass-button-secondary flex items-center gap-2"
                       >
-                        <Video className="w-4 h-4" />
-                        Start Call
+                        <FolderOpen className="w-4 h-4" />
+                        View Documents
                       </button>
-                    )}
+                      {apt.status === 'scheduled' && (
+                        <button
+                          onClick={() => handleStartCall(apt._id)}
+                          className="glass-button flex items-center gap-2"
+                        >
+                          <Video className="w-4 h-4" />
+                          Start Call
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
+
+            {/* Document Viewer Modal */}
+            {viewingDocuments && (
+              <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+                <div className="glass-card max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+                  <div className="p-6">
+                    <div className="flex justify-between items-center mb-6">
+                      <h3 className="text-2xl font-bold gradient-text">
+                        Patient Documents - {viewingDocuments.patientId?.name}
+                      </h3>
+                      <button
+                        onClick={() => setViewingDocuments(null)}
+                        className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 text-3xl"
+                      >
+                        ×
+                      </button>
+                    </div>
+                    <PatientDocumentsViewer 
+                      appointmentId={viewingDocuments._id}
+                      doctorId={user._id}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         )}
 
         {activeTab === 'consult' && (
           <div>
-            <h2 className="text-3xl font-bold text-navy-800 dark:text-ice-100 mb-6">Write Prescription</h2>
+            <h2 className="text-3xl font-bold gradient-text mb-6">Write Prescription</h2>
             
             <div className="glass-card p-6 mb-4">
-              <label className="block text-sm font-medium mb-2 text-navy-700 dark:text-navy-200">
+              <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-200">
                 Select Appointment
               </label>
               <select
+                value={selectedAppointment?._id || ''}
                 onChange={(e) => {
                   const apt = appointments.find(a => a._id === e.target.value);
                   setSelectedAppointment(apt);
@@ -190,10 +227,20 @@ export default function DoctorDashboard({ user, setUser, theme, toggleTheme }) {
               </select>
             </div>
 
+            {/* Patient Documents Section */}
+            {selectedAppointment && (
+              <div className="mb-6">
+                <PatientDocumentsViewer 
+                  appointmentId={selectedAppointment._id}
+                  doctorId={user._id}
+                />
+              </div>
+            )}
+
             {selectedAppointment && (
               <div className="glass-card p-6">
                 <div className="mb-4">
-                  <label className="block text-sm font-medium mb-2 text-navy-700 dark:text-navy-200">
+                  <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-200">
                     Diagnosis
                   </label>
                   <input
@@ -206,7 +253,7 @@ export default function DoctorDashboard({ user, setUser, theme, toggleTheme }) {
                 </div>
 
                 <div className="mb-4">
-                  <label className="block text-sm font-medium mb-2 text-navy-700 dark:text-navy-200">
+                  <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-200">
                     Medicines
                   </label>
                   {prescriptionForm.medicines.map((med, idx) => (
@@ -236,14 +283,14 @@ export default function DoctorDashboard({ user, setUser, theme, toggleTheme }) {
                   ))}
                   <button
                     onClick={handleAddMedicine}
-                    className="text-ice-600 dark:text-ice-400 text-sm mt-2"
+                    className="text-purple-600 dark:text-purple-400 text-sm mt-2 hover:underline"
                   >
                     + Add Medicine
                   </button>
                 </div>
 
                 <div className="mb-4">
-                  <label className="block text-sm font-medium mb-2 text-navy-700 dark:text-navy-200">
+                  <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-200">
                     Notes
                   </label>
                   <textarea
@@ -269,26 +316,26 @@ export default function DoctorDashboard({ user, setUser, theme, toggleTheme }) {
 
         {activeTab === 'inventory' && (
           <div>
-            <h2 className="text-3xl font-bold text-navy-800 dark:text-ice-100 mb-6">Medicine Inventory</h2>
+            <h2 className="text-3xl font-bold gradient-text mb-6">Medicine Inventory</h2>
             <div className="glass-card overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="border-b border-navy-200 dark:border-navy-700">
-                    <th className="text-left p-4 text-navy-800 dark:text-ice-100">Medicine</th>
-                    <th className="text-left p-4 text-navy-800 dark:text-ice-100">Quantity</th>
-                    <th className="text-left p-4 text-navy-800 dark:text-ice-100">Status</th>
+                  <tr className="border-b border-purple-200 dark:border-purple-700">
+                    <th className="text-left p-4 text-gray-800 dark:text-gray-100">Medicine</th>
+                    <th className="text-left p-4 text-gray-800 dark:text-gray-100">Quantity</th>
+                    <th className="text-left p-4 text-gray-800 dark:text-gray-100">Status</th>
                   </tr>
                 </thead>
                 <tbody>
                   {medicines.map(med => (
-                    <tr key={med._id} className="border-b border-navy-100 dark:border-navy-800">
-                      <td className="p-4 text-navy-700 dark:text-navy-200">{med.name}</td>
-                      <td className="p-4 text-navy-700 dark:text-navy-200">{med.quantity}</td>
+                    <tr key={med._id} className="table-row">
+                      <td className="p-4 text-gray-700 dark:text-gray-200">{med.name}</td>
+                      <td className="p-4 text-gray-700 dark:text-gray-200">{med.quantity}</td>
                       <td className="p-4">
-                        <span className={`px-3 py-1 rounded-full text-sm ${
-                          med.status === 'In Stock' ? 'bg-green-100 text-green-800' :
-                          med.status === 'Low Stock' ? 'bg-yellow-100 text-yellow-800' :
-                          'bg-red-100 text-red-800'
+                        <span className={`status-badge ${
+                          med.status === 'In Stock' ? 'status-in-stock' :
+                          med.status === 'Low Stock' ? 'status-low-stock' :
+                          'status-out-of-stock'
                         }`}>
                           {med.status}
                         </span>

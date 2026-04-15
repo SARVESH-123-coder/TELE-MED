@@ -1,4 +1,4 @@
-# 🏥 NABHA TELE - Project Summary
+# 🏥 TELE-MED - Project Summary
 
 ## 📋 What Has Been Built
 

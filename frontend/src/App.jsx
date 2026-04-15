@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import Login from './pages/Login';
 import PatientDashboard from './pages/PatientDashboard';
 import DoctorDashboard from './pages/DoctorDashboard';
-import PharmacistDashboard from './pages/PharmacistDashboard';
+import EnhancedPharmacistDashboard from './pages/EnhancedPharmacistDashboard';
 import { SocketProvider } from './context/SocketContext';
 
 function App() {
@@ -15,10 +15,21 @@ function App() {
     if (savedUser) {
       setUser(JSON.parse(savedUser));
     }
+    
+    // Check for saved theme preference
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      setTheme(savedTheme);
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    }
   }, []);
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+    const newTheme = theme === 'light' ? 'dark' : 'light';
+    setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
     document.documentElement.classList.toggle('dark');
   };
 
@@ -44,7 +55,7 @@ function App() {
           <Route 
             path="/pharmacist" 
             element={user?.role === 'pharmacist' ? 
-              <PharmacistDashboard user={user} setUser={setUser} theme={theme} toggleTheme={toggleTheme} /> : 
+              <EnhancedPharmacistDashboard user={user} setUser={setUser} theme={theme} toggleTheme={toggleTheme} /> : 
               <Navigate to="/" />
             } 
           />

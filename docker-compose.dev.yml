@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:6
+    container_name: telemed-mongo-dev
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: nabha-tele
+    networks:
+      - telemed-network
+
+  backend:
+    image: node:18-alpine
+    container_name: telemed-backend-dev
+    restart: always
+    working_dir: /app
+    ports:
+      - "5001:5001"
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongodb:27017/nabha-tele
+      - PORT=5001
+      - CORS_ORIGIN=*
+    depends_on:
+      - mongodb
+    networks:
+      - telemed-network
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    command: sh -c "npm install && npm start"
+
+  frontend:
+    image: node:18-alpine
+    container_name: telemed-frontend-dev
+    restart: always
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:5001
+    depends_on:
+      - backend
+    networks:
+      - telemed-network
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: sh -c "npm install && npm run dev -- --host"
+
+volumes:
+  mongodb_data:
+
+networks:
+  telemed-network:
+    driver: bridge

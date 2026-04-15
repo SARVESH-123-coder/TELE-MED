@@ -1,4 +1,4 @@
-# 🏥 NABHA TELE - Rural Healthcare Platform
+# 🏥 TELE-MED - Rural Healthcare Platform
 
 > A high-performance, low-bandwidth telemedicine platform connecting rural Punjab to healthcare.
 
@@ -10,6 +10,22 @@
 ---
 
 ## 🚀 Quick Start (3 Commands)
+
+### Option 1: Docker (Recommended - Easiest!)
+
+```bash
+./docker-start.sh
+```
+
+**Open**: http://localhost
+
+✅ **Portable** - Run on any system with Docker
+✅ **Consistent** - Same environment everywhere  
+✅ **Easy** - One command to start everything
+
+See **START_HERE.md** for Docker quick start!
+
+### Option 2: Traditional Setup
 
 ```bash
 npm run install:all              # Install all dependencies
@@ -31,13 +47,15 @@ brew services start mongodb-community  # Start MongoDB
 
 | Document | Purpose | Read Time |
 |----------|---------|-----------|
-| **[QUICKSTART.md](QUICKSTART.md)** | Get started in 5 minutes | 5 min |
-| **[PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)** | Complete project overview | 10 min |
-| **[FEATURES.md](FEATURES.md)** | Detailed feature documentation | 15 min |
-| **[SETUP.md](SETUP.md)** | Comprehensive setup guide | 20 min |
-| **[ARCHITECTURE.md](ARCHITECTURE.md)** | System architecture & design | 15 min |
-| **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** | Debug & fix issues | As needed |
-| **[TESTING_CHECKLIST.md](TESTING_CHECKLIST.md)** | Complete testing guide | 30 min |
+| **[START_HERE.md](START_HERE.md)** | 🐳 Docker quick start (30 seconds!) | 1 min |
+| **[CONTAINERIZATION_COMPLETE.md](CONTAINERIZATION_COMPLETE.md)** | Complete Docker guide | 10 min |
+| **[QUICK_START_DOCKER.md](QUICK_START_DOCKER.md)** | Docker basics | 5 min |
+| **[DOCKER_GUIDE.md](DOCKER_GUIDE.md)** | Advanced Docker usage | 15 min |
+| **[GUIDE.md](GUIDE.md)** | Complete application guide | 15 min |
+| **[PROJECT_SUMMARY.md](PROJECT_SUMMARY.md)** | Project overview | 10 min |
+| **[SETUP.md](SETUP.md)** | Traditional setup guide | 20 min |
+| **[ARCHITECTURE.md](ARCHITECTURE.md)** | System architecture | 15 min |
+| **[DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)** | Deployment options | 20 min |
 | **[PRD.md](PRD.md)** | Product requirements | 10 min |
 
 ---
@@ -62,7 +80,7 @@ brew services start mongodb-community  # Start MongoDB
 
 ---
 
-## 🏥 NABHA TELE - Rural Healthcare Platform
+## 🏥 TELE-MED - Rural Healthcare Platform
 
 A high-performance, low-bandwidth telemedicine platform connecting rural Punjab to healthcare.
 
@@ -376,18 +394,25 @@ lsof -ti:5001 | xargs kill -9
 
 ## 🎉 You're All Set!
 
-Your NABHA TELE platform is now:
+Your TELE-MED platform is now:
 - ✅ Fully installed and running
+- ✅ **Fully containerized with Docker** 🐳
+- ✅ **Portable to any system**
 - ✅ Connected to GitHub
 - ✅ Ready for development
 - ✅ Ready for testing
 - ✅ Ready for demo
+- ✅ **Easy to edit with hot reload**
 
 **Next Steps:**
-1. Open http://localhost:5173 in your browser
+1. Open http://localhost in your browser
 2. Login with demo accounts
 3. Test all features
-4. Make changes and use `./git-auto-commit.sh` to commit
-5. Deploy when ready!
+4. **Test video calls on phone** (use your IP address)
+5. **Try development mode:** `./docker-dev.sh`
+6. Make changes and use `./git-auto-commit.sh` to commit
+7. Deploy when ready!
+
+**See START_HERE.md for Docker quick start!** 🚀
 
 Good luck with your 8-hour sprint! 🚀

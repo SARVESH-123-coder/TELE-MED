@@ -10,7 +10,12 @@ export const SocketProvider = ({ children, user }) => {
 
   useEffect(() => {
     if (user) {
-      const newSocket = io('http://localhost:5001');
+      // Use window.location.hostname to work on any device
+      const socketUrl = window.location.hostname === 'localhost' 
+        ? 'http://localhost:5001'
+        : `http://${window.location.hostname}:5001`;
+      
+      const newSocket = io(socketUrl);
       
       newSocket.on('connect', () => {
         console.log('Socket connected');

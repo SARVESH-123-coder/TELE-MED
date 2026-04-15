@@ -8,6 +8,8 @@ import authRoutes from './routes/auth.js';
 import medicineRoutes from './routes/medicine.js';
 import appointmentRoutes from './routes/appointment.js';
 import prescriptionRoutes from './routes/prescription.js';
+import documentRoutes from './routes/document.js';
+import symptomRoutes from './routes/symptom.js';
 
 dotenv.config({ path: '../.env' });
 
@@ -15,14 +17,19 @@ const app = express();
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
   cors: {
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
-    methods: ['GET', 'POST', 'PUT', 'DELETE']
+    origin: '*', // Allow all origins in development
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    credentials: true
   }
 });
 
 // Middleware
-app.use(cors());
-app.use(express.json());
+app.use(cors({
+  origin: '*', // Allow all origins in development
+  credentials: true
+}));
+app.use(express.json({ limit: '10mb' })); // Increase payload limit
+app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 // MongoDB Connection
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/nabha-tele')
@@ -60,6 +67,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/medicines', medicineRoutes);
 app.use('/api/appointments', appointmentRoutes);
 app.use('/api/prescriptions', prescriptionRoutes);
+app.use('/api/documents', documentRoutes);
+app.use('/api/symptoms', symptomRoutes);
 
 const PORT = process.env.PORT || 5000;
 httpServer.listen(PORT, () => {

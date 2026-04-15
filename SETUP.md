@@ -1,4 +1,4 @@
-# NABHA TELE - Quick Setup Guide
+# TELE-MED - Quick Setup Guide
 
 ## Step-by-Step Installation
 

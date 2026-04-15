@@ -1,4 +1,4 @@
-# NABHA TELE - System Architecture
+# TELE-MED - System Architecture
 
 ## 🏗️ High-Level Architecture
 

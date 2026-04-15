@@ -25,7 +25,20 @@ const appointmentSchema = new mongoose.Schema({
     default: 'scheduled'
   },
   videoRoomId: String,
-  symptoms: String
+  symptoms: String,
+  patientDocuments: [{
+    fileName: String,
+    fileUrl: String,
+    fileType: String,
+    uploadedAt: { type: Date, default: Date.now }
+  }],
+  aiSymptomAnalysis: {
+    symptoms: [String],
+    possibleConditions: [String],
+    severity: String,
+    recommendations: [String]
+  },
+  notes: String
 }, { timestamps: true });
 
 export default mongoose.model('Appointment', appointmentSchema);
