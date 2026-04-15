@@ -18,6 +18,7 @@ brew services start mongodb-community  # Start MongoDB
 ```
 
 **Open**: http://localhost:5173
+**Backend API**: http://localhost:5001
 
 **Demo Accounts**:
 - Patient: `111111111111` / OTP: `123456`
@@ -282,3 +283,111 @@ MIT
 ## Author
 
 Sarvesh - Building for rural healthcare access in Punjab
+
+
+---
+
+## 🔄 Git Workflow
+
+### Auto-Commit Script
+Use the provided script for quick commits:
+
+```bash
+./git-auto-commit.sh "Your commit message"
+```
+
+### Manual Git Commands
+```bash
+# Stage changes
+git add -A
+
+# Commit
+git commit -m "Your message"
+
+# Push to GitHub
+git push origin main
+
+# Pull latest changes
+git pull origin main
+
+# Check status
+git status
+```
+
+### Repository
+**GitHub**: https://github.com/SARVESH-123-coder/TELE-MED.git
+
+---
+
+## 🎯 Current Status
+
+✅ **Application Running**
+- Frontend: http://localhost:5173
+- Backend: http://localhost:5001
+- MongoDB: Connected
+- Socket.io: Active
+
+✅ **Git Repository**
+- Initial commit pushed
+- Auto-commit script ready
+- All documentation included
+
+✅ **Ready for Development**
+- All dependencies installed
+- Database seeded with sample data
+- Demo accounts configured
+- Multi-device testing ready
+
+---
+
+## 📱 Access on Phone
+
+Your local IP: `192.168.1.11`
+
+On your phone (same Wi-Fi):
+- Open: http://192.168.1.11:5173
+- Login with demo accounts
+- Test video calls with MacBook
+
+---
+
+## 🛠️ Development Commands
+
+```bash
+# Start development servers
+npm run dev
+
+# Seed database
+cd backend && npm run seed
+
+# Auto-commit changes
+./git-auto-commit.sh "Feature: Added new functionality"
+
+# Check running processes
+lsof -ti:5173  # Frontend
+lsof -ti:5001  # Backend
+
+# Kill processes if needed
+lsof -ti:5173 | xargs kill -9
+lsof -ti:5001 | xargs kill -9
+```
+
+---
+
+## 🎉 You're All Set!
+
+Your NABHA TELE platform is now:
+- ✅ Fully installed and running
+- ✅ Connected to GitHub
+- ✅ Ready for development
+- ✅ Ready for testing
+- ✅ Ready for demo
+
+**Next Steps:**
+1. Open http://localhost:5173 in your browser
+2. Login with demo accounts
+3. Test all features
+4. Make changes and use `./git-auto-commit.sh` to commit
+5. Deploy when ready!
+
+Good luck with your 8-hour sprint! 🚀
